@@ -69,6 +69,7 @@
       margin-top: 25px;
       color: #888;
       font-size: 14px;
+      word-break: break-word;
     }
 
     .status {
@@ -92,15 +93,18 @@
 
   <div class="status" id="status"></div>
 
+  <!-- 🔥 Mentions + Hashtags cùng 1 hàng -->
   <div class="hashtags" id="hashtags">
-    #CHANELFallWinter #ChanelShow #LalinaLena #PFW
+    @lalinalena @chanelofficial #CHANELFallWinter #ChanelShow #LalinaLena #PFW
   </div>
 </div>
 
 <script>
 let captions = [];
 let lastIndex = -1;
-const hashtags = "#CHANELFallWinter #ChanelShow #LalinaLena #PFW";
+
+// 🔥 Mentions + hashtags mặc định (dùng cho copy)
+const hashtags = "@lalinalena @chanelofficial #CHANELFallWinter #ChanelShow #LalinaLena #PFW";
 
 fetch("https://opensheet.elk.sh/1Y2py24kScBvw392E4RlibVmPZuibMG5v1NAf1nX3GlA/Sheet1")
   .then(res => res.json())
