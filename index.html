@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Lalina Lena x Chanel FW</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 650px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      margin: 0 0 30px 0;
+      font-size: 32px;
+    }
+
+    #caption {
+      font-size: 20px;
+      line-height: 1.6;
+      min-height: 80px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 6px;
+      transition: 0.2s ease;
+    }
+
+    .generate-btn {
+      background: black;
+      color: white;
+    }
+
+    .generate-btn:hover {
+      opacity: 0.85;
+    }
+
+    .copy-btn {
+      background: #eaeaea;
+    }
+
+    .copy-btn:hover {
+      background: #dcdcdc;
+    }
+
+    .hashtags {
+      margin-top: 25px;
+      color: #888;
+      font-size: 14px;
+    }
+
+    .status {
+      color: green;
+      font-size: 13px;
+      height: 18px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>#LalinaLenaChanelFW</h1>
+  
+  <div id="caption">Loading captions...</div>
+
+  <button class="generate-btn" onclick="generate()">Generate Caption</button>
+  <button class="copy-btn" onclick="copyFull()">Copy Caption + Tags</button>
+  <button class="copy-btn" onclick="copyTags()">Copy Hashtags</button>
+
+  <div class="status" id="status"></div>
+
+  <div class="hashtags" id="hashtags">
+    #CHANELFallWinter #ChanelShow #LalinaLena #PFW
+  </div>
+</div>
+
+<script>
+let captions = [];
+let lastIndex = -1;
+const hashtags = "#CHANELFallWinter #ChanelShow #LalinaLena #PFW";
+
+fetch("https://opensheet.elk.sh/1Y2py24kScBvw392E4RlibVmPZuibMG5v1NAf1nX3GlA/Sheet1")
+  .then(res => res.json())
+  .then(data => {
+    captions = data.map(row => row.Caption).filter(Boolean);
+    if (captions.length > 0) generate();
+    else document.getElementById("caption").innerText = "No captions found.";
+  })
+  .catch(() => {
+    document.getElementById("caption").innerText = "Failed to load data.";
+  });
+
+function generate() {
+  if (captions.length === 0) return;
+
+  let randomIndex;
+  do {
+    randomIndex = Math.floor(Math.random() * captions.length);
+  } while (randomIndex === lastIndex && captions.length > 1);
+
+  lastIndex = randomIndex;
+  document.getElementById("caption").innerText = captions[randomIndex];
+}
+
+function showStatus(message) {
+  const status = document.getElementById("status");
+  status.innerText = message;
+  setTimeout(() => {
+    status.innerText = "";
+  }, 2000);
+}
+
+function copyFull() {
+  const captionText = document.getElementById("caption").innerText;
+  const fullText = captionText + "\n\n" + hashtags;
+
+  navigator.clipboard.writeText(fullText).then(() => {
+    showStatus("Copied Caption + Tags ✓");
+  });
+}
+
+function copyTags() {
+  navigator.clipboard.writeText(hashtags).then(() => {
+    showStatus("Copied Hashtags ✓");
+  });
+}
+</script>
+
+</body>
+</html>
